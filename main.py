@@ -1,5 +1,6 @@
-def calculate_total(price, quantity):
+def calculate_total(price, quantity, percentageDiscount=0):
     total = price * quantity
+    total -= total * percentageDiscount / 100
     return total
 
 
@@ -7,7 +8,7 @@ def main():
     price = 100
     quantity = 2
 
-    total = calculate_total(price, quantity)
+    total = calculate_total(price, quantity, percentageDiscount=10)
     print(f"Total amount: {total}")
 
 
